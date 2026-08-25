@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WebWatch</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>WebWatch</h1>
+            <p>Monitor anything on the web.</p>
+        </div>
+
+        <button id="new-monitor-btn" class="primary-btn">
+            + New Monitor
+        </button>
+    </header>
+
+
+    <main class="container">
+
+        <!-- Monitor form -->
+
+        <section id="monitor-form-section" class="card hidden">
+
+            <div class="section-header">
+                <h2 id="form-title">New Monitor</h2>
+
+                <button
+                    id="cancel-btn"
+                    class="secondary-btn"
+                >
+                    Cancel
+                </button>
+            </div>
+
+
+            <form id="monitor-form">
+
+                <label for="url">
+                    Website URL
+                </label>
+
+                <input
+                    id="url"
+                    type="url"
+                    placeholder="https://example.com"
+                    required
+                >
+
+
+                <label for="selector">
+                    CSS Selector
+                </label>
+
+                <input
+                    id="selector"
+                    type="text"
+                    placeholder="#price, .job-title, h1"
+                    required
+                >
+
+                <p class="help-text">
+                    The CSS selector identifies the part of the webpage
+                    you want to monitor.
+                </p>
+
+
+                <div class="form-row">
+
+                    <div>
+                        <label for="data-type">
+                            Data Type
+                        </label>
+
+                        <select id="data-type">
+                            <option value="text">
+                                Text
+                            </option>
+
+                            <option value="number">
+                                Number
+                            </option>
+                        </select>
+                    </div>
+
+
+                    <div>
+                        <label for="operator">
+                            Condition
+                        </label>
+
+                        <select id="operator">
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div id="expected-value-container">
+
+                    <label for="expected-value">
+                        Expected Value
+                    </label>
+
+                    <input
+                        id="expected-value"
+                        type="text"
+                        placeholder="30000"
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div>
+
+                        <label for="interval">
+                            Check every
+                        </label>
+
+                        <div class="input-with-unit">
+
+                            <input
+                                id="interval"
+                                type="number"
+                                min="1"
+                                max="1440"
+                                value="30"
+                                required
+                            >
+
+                            <span>minutes</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="email">
+                            Alert Email
+                        </label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="form-error"
+                    class="error-message hidden"
+                ></div>
+
+
+                <button
+                    id="form-submit-btn"
+                    type="submit"
+                    class="primary-btn"
+                >
+                    Create Monitor
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Monitor list -->
+
+        <section>
+
+            <div class="section-header">
+                <h2>Your Monitors</h2>
+
+                <button
+                    id="refresh-btn"
+                    class="secondary-btn"
+                >
+                    Refresh
+                </button>
+            </div>
+
+
+            <div id="monitors-container">
+
+                <div class="loading">
+                    Loading monitors...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
